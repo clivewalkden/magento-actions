@@ -1,11 +1,11 @@
-FROM debian:bullseye
+FROM debian:bookworm
 
 LABEL org.opencontainers.image.source="https://github.com/MAD-I-T/magento-actions"
 
 
 
-RUN echo 'deb  http://deb.debian.org/debian  bullseye contrib non-free' >> /etc/apt/sources.list
-RUN echo 'deb-src  http://deb.debian.org/debian  bullseye contrib non-free' >> /etc/apt/sources.list
+RUN echo 'deb  http://deb.debian.org/debian  bookworm contrib non-free' >> /etc/apt/sources.list
+RUN echo 'deb-src  http://deb.debian.org/debian  bookworm contrib non-free' >> /etc/apt/sources.list
 
 
 RUN apt-get -y update \
@@ -19,10 +19,10 @@ RUN apt-get -yq install \
     python3-pip\
     python3-setuptools\
     gcc\
-    python-dev
+    python3-dev
 
 RUN wget -O "/etc/apt/trusted.gpg.d/php.gpg" "https://packages.sury.org/php/apt.gpg" \
-    && sh -c 'echo "deb https://packages.sury.org/php/ bullseye main" > /etc/apt/sources.list.d/php.list'
+    && sh -c 'echo "deb https://packages.sury.org/php/ bookworm main" > /etc/apt/sources.list.d/php.list'
 
 RUN apt-get install -f libgd3 -y
 
